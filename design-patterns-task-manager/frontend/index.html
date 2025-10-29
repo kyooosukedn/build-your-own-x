@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Patterns Task Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Design Patterns Task Manager</h1>
+            <p class="subtitle">Learn Gang of Four Patterns in Action</p>
+        </header>
+
+        <!-- Pattern Showcase -->
+        <div class="pattern-showcase">
+            <div class="pattern-card">
+                <h3>Singleton</h3>
+                <p>Configuration Manager</p>
+                <button onclick="showSingleton()">View Config</button>
+            </div>
+            <div class="pattern-card">
+                <h3>Factory</h3>
+                <p>Task Creation</p>
+                <button onclick="showFactory()">Create Task</button>
+            </div>
+            <div class="pattern-card">
+                <h3>Observer</h3>
+                <p>Notifications</p>
+                <button onclick="showObserver()">View Notifications</button>
+            </div>
+            <div class="pattern-card">
+                <h3>Strategy</h3>
+                <p>Task Prioritization</p>
+                <button onclick="showStrategy()">Prioritize Tasks</button>
+            </div>
+            <div class="pattern-card">
+                <h3>Decorator</h3>
+                <p>Task Enhancement</p>
+                <button onclick="showDecorator()">Decorate Task</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+            <!-- Create Task Form (Factory Pattern) -->
+            <div id="factory-section" class="section">
+                <h2>Create Task (Factory Pattern)</h2>
+                <div class="form-group">
+                    <label>Task Type:</label>
+                    <select id="taskType">
+                        <option value="BUG">Bug</option>
+                        <option value="FEATURE">Feature</option>
+                        <option value="ENHANCEMENT">Enhancement</option>
+                        <option value="DOCUMENTATION">Documentation</option>
+                        <option value="RESEARCH">Research</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Title:</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title">
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+                </div>
+                <button onclick="createTask()" class="btn-primary">Create Task</button>
+                <div id="factoryResult" class="result"></div>
+            </div>
+
+            <!-- Task List -->
+            <div id="task-list" class="section">
+                <h2>Tasks</h2>
+                <div id="tasks-container"></div>
+            </div>
+
+            <!-- Strategy Pattern Section -->
+            <div id="strategy-section" class="section hidden">
+                <h2>Prioritize Tasks (Strategy Pattern)</h2>
+                <div class="form-group">
+                    <label>Select Prioritization Strategy:</label>
+                    <select id="strategyType">
+                        <option value="PRIORITY">Priority-Based (Critical → Low)</option>
+                        <option value="DEADLINE">Deadline-Based (Earliest First)</option>
+                        <option value="EFFORT">Effort-Based (Quick Wins First)</option>
+                    </select>
+                </div>
+                <button onclick="applyStrategy()" class="btn-primary">Apply Strategy</button>
+                <div id="strategyResult" class="result"></div>
+            </div>
+
+            <!-- Decorator Pattern Section -->
+            <div id="decorator-section" class="section hidden">
+                <h2>Decorate Task (Decorator Pattern)</h2>
+                <div class="form-group">
+                    <label>Select Task:</label>
+                    <select id="decorateTaskId"></select>
+                </div>
+                <div class="form-group">
+                    <label>Apply Decorators:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="URGENT"> Urgent</label>
+                        <label><input type="checkbox" value="CODE_REVIEW"> Code Review</label>
+                        <label><input type="checkbox" value="TESTING"> Testing Required</label>
+                        <label><input type="checkbox" value="DOCUMENTATION"> Documentation</label>
+                    </div>
+                </div>
+                <button onclick="decorateTask()" class="btn-primary">Decorate Task</button>
+                <div id="decoratorResult" class="result"></div>
+            </div>
+
+            <!-- Observer Pattern Section -->
+            <div id="observer-section" class="section hidden">
+                <h2>Notifications (Observer Pattern)</h2>
+                <button onclick="loadNotifications()" class="btn-secondary">Refresh Notifications</button>
+                <div id="notificationsList" class="notifications"></div>
+            </div>
+
+            <!-- Singleton Pattern Section -->
+            <div id="singleton-section" class="section hidden">
+                <h2>Configuration (Singleton Pattern)</h2>
+                <p>The ConfigurationManager is a singleton - only one instance exists throughout the application.</p>
+                <div class="form-group">
+                    <label>Configuration Key:</label>
+                    <input type="text" id="configKey" value="app.name" placeholder="Enter config key">
+                </div>
+                <button onclick="getConfiguration()" class="btn-primary">Get Config</button>
+                <div id="singletonResult" class="result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
