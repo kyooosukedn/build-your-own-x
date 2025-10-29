@@ -5,10 +5,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * OBSERVER PATTERN - Subject
  * Maintains list of observers and notifies them of task changes
- */
 @Component
 public class TaskSubject {
 

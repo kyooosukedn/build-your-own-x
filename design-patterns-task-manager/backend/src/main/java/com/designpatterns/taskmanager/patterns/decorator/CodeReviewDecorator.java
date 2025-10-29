@@ -1,9 +1,6 @@
 package com.designpatterns.taskmanager.patterns.decorator;
 
-/**
- * DECORATOR PATTERN - Concrete Decorator
  * Adds code review requirement to tasks
- */
 public class CodeReviewDecorator extends TaskDecorator {
 
     public CodeReviewDecorator(TaskComponent task) {

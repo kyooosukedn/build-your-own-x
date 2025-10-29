@@ -1,9 +1,6 @@
 package com.designpatterns.taskmanager.patterns.decorator;
 
-/**
- * DECORATOR PATTERN - Concrete Decorator
  * Adds urgency feature to tasks (increases cost and complexity)
- */
 public class UrgentTaskDecorator extends TaskDecorator {
 
     public UrgentTaskDecorator(TaskComponent task) {

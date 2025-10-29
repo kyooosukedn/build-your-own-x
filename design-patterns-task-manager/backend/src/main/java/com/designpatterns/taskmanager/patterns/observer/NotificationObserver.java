@@ -5,10 +5,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * OBSERVER PATTERN - Concrete Observer
  * Sends notifications about task changes
- */
 @Component
 public class NotificationObserver implements TaskObserver {
 

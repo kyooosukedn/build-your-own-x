@@ -15,9 +15,6 @@ import jakarta.annotation.PostConstruct;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service layer demonstrating all design patterns in action
- */
 @Service
 public class TaskService {
 
@@ -40,37 +37,21 @@ public class TaskService {
 
     @PostConstruct
     public void init() {
-        // Register observers
         taskSubject.attach(loggingObserver);
         taskSubject.attach(notificationObserver);
-
-        // Get singleton configuration manager
         configManager = ConfigurationManager.getInstance();
     }
 
-    /**
-     * Create a task using FACTORY PATTERN
-     */
     public Task createTask(Task.TaskType type, String title, String description) {
         Task task = TaskFactory.createTask(type, title, description);
         task = taskRepository.save(task);
-
-        // Notify observers (OBSERVER PATTERN)
         taskSubject.notifyTaskCreated(task);
-
         return task;
     }
 
-    /**
-     * Get all tasks
-     */
     public List<Task> getAllTasks() {
         return taskRepository.findAll();
     }
-
-    /**
-     * Get prioritized tasks using STRATEGY PATTERN
-     */
     public List<Task> getPrioritizedTasks(String strategyType) {
         List<Task> tasks = taskRepository.findAll();
 
@@ -91,16 +72,10 @@ public class TaskService {
         return taskPrioritizer.prioritizeTasks(tasks);
     }
 
-    /**
-     * Get task by ID
-     */
     public Optional<Task> getTaskById(Long id) {
         return taskRepository.findById(id);
     }
 
-    /**
-     * Update task
-     */
     public Task updateTask(Long id, Task updatedTask) {
         return taskRepository.findById(id).map(task -> {
             Task.TaskStatus oldStatus = task.getStatus();
@@ -112,8 +87,6 @@ public class TaskService {
             task.setAssignedTo(updatedTask.getAssignedTo());
 
             task = taskRepository.save(task);
-
-            // Notify observers
             taskSubject.notifyTaskUpdated(task);
 
             if (!oldStatus.equals(task.getStatus())) {
@@ -124,17 +97,10 @@ public class TaskService {
         }).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
     }
 
-    /**
-     * Delete task
-     */
     public void deleteTask(Long id) {
         taskRepository.deleteById(id);
         taskSubject.notifyTaskDeleted(id);
     }
-
-    /**
-     * Decorate task with additional features using DECORATOR PATTERN
-     */
     public TaskComponent decorateTask(Long taskId, List<String> decorators) {
         Task task = taskRepository.findById(taskId)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
@@ -161,16 +127,10 @@ public class TaskService {
         return decorated;
     }
 
-    /**
-     * Get configuration using SINGLETON PATTERN
-     */
     public String getConfiguration(String key) {
         return configManager.getConfiguration(key);
     }
 
-    /**
-     * Get recent notifications
-     */
     public List<String> getNotifications() {
         return notificationObserver.getRecentNotifications();
     }

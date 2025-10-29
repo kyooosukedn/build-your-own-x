@@ -2,10 +2,7 @@ package com.designpatterns.taskmanager.patterns.decorator;
 
 import com.designpatterns.taskmanager.model.Task;
 
-/**
- * DECORATOR PATTERN - Concrete Component
  * Basic task without any decorations
- */
 public class BasicTask implements TaskComponent {
 
     private final Task task;

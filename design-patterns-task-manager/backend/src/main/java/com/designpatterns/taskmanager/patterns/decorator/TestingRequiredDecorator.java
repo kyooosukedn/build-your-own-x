@@ -1,9 +1,6 @@
 package com.designpatterns.taskmanager.patterns.decorator;
 
-/**
- * DECORATOR PATTERN - Concrete Decorator
  * Adds testing requirement to tasks
- */
 public class TestingRequiredDecorator extends TaskDecorator {
 
     public TestingRequiredDecorator(TaskComponent task) {

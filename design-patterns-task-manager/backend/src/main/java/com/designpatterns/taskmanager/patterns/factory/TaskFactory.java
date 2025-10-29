@@ -5,16 +5,11 @@ import com.designpatterns.taskmanager.model.Task.TaskType;
 import com.designpatterns.taskmanager.model.Task.Priority;
 import java.time.LocalDateTime;
 
-/**
- * FACTORY PATTERN
  * Creates different types of tasks with predefined configurations.
  * Encapsulates object creation logic.
- */
 public class TaskFactory {
 
-    /**
      * Factory method to create tasks based on type
-     */
     public static Task createTask(TaskType type, String title, String description) {
         Task task = new Task(title, description, type, getDefaultPriority(type));
 
@@ -82,9 +77,7 @@ public class TaskFactory {
         task.setTags("research,analysis");
     }
 
-    /**
      * Quick factory methods for common task types
-     */
     public static Task createBugTask(String title, String description) {
         return createTask(TaskType.BUG, title, description);
     }

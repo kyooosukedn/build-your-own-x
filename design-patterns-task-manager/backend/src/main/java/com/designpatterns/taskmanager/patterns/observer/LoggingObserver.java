@@ -5,10 +5,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * OBSERVER PATTERN - Concrete Observer
  * Logs all task-related events
- */
 @Component
 public class LoggingObserver implements TaskObserver {
 

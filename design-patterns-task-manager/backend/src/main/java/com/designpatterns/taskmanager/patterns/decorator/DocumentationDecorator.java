@@ -1,9 +1,6 @@
 package com.designpatterns.taskmanager.patterns.decorator;
 
-/**
- * DECORATOR PATTERN - Concrete Decorator
  * Adds documentation requirement to tasks
- */
 public class DocumentationDecorator extends TaskDecorator {
 
     public DocumentationDecorator(TaskComponent task) {

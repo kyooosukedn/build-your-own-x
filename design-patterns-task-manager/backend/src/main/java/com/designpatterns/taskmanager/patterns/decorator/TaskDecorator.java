@@ -1,9 +1,6 @@
 package com.designpatterns.taskmanager.patterns.decorator;
 
-/**
- * DECORATOR PATTERN - Abstract Decorator
  * Base class for all task decorators
- */
 public abstract class TaskDecorator implements TaskComponent {
 
     protected TaskComponent wrappedTask;

@@ -4,10 +4,7 @@ import com.designpatterns.taskmanager.model.Task;
 import org.springframework.stereotype.Component;
 import java.util.List;
 
-/**
- * STRATEGY PATTERN - Context
  * Uses different prioritization strategies at runtime
- */
 @Component
 public class TaskPrioritizer {
 

@@ -6,10 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * STRATEGY PATTERN - Concrete Strategy
  * Prioritizes tasks based on due date (earliest deadline first)
- */
 @Component
 public class DeadlineBasedStrategy implements PriorityStrategy {
 

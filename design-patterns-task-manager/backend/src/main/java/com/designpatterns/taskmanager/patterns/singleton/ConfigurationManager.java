@@ -3,22 +3,15 @@ package com.designpatterns.taskmanager.patterns.singleton;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * SINGLETON PATTERN
- * Ensures only one instance of ConfigurationManager exists throughout the application.
- * Thread-safe implementation using Bill Pugh Singleton Design.
- */
 public class ConfigurationManager {
 
     private final Map<String, String> configurations;
 
-    // Private constructor prevents instantiation from other classes
     private ConfigurationManager() {
         this.configurations = new HashMap<>();
         loadDefaultConfigurations();
     }
 
-    // Bill Pugh Singleton - thread-safe and lazy initialization
     private static class SingletonHelper {
         private static final ConfigurationManager INSTANCE = new ConfigurationManager();
     }
@@ -47,7 +40,6 @@ public class ConfigurationManager {
         return new HashMap<>(configurations);
     }
 
-    // Prevent cloning
     @Override
     protected Object clone() throws CloneNotSupportedException {
         throw new CloneNotSupportedException("Singleton cannot be cloned");

@@ -12,10 +12,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * REST API Controller for Task Management
- * Exposes all functionality including design pattern demonstrations
- */
 @RestController
 @RequestMapping("/api/tasks")
 @CrossOrigin(origins = "*")
@@ -24,10 +20,6 @@ public class TaskController {
     @Autowired
     private TaskService taskService;
 
-    /**
-     * Create a new task using Factory Pattern
-     * POST /api/tasks
-     */
     @PostMapping
     public ResponseEntity<Task> createTask(@RequestBody Map<String, String> request) {
         try {
@@ -42,19 +34,11 @@ public class TaskController {
         }
     }
 
-    /**
-     * Get all tasks
-     * GET /api/tasks
-     */
     @GetMapping
     public ResponseEntity<List<Task>> getAllTasks() {
         return ResponseEntity.ok(taskService.getAllTasks());
     }
 
-    /**
-     * Get prioritized tasks using Strategy Pattern
-     * GET /api/tasks/prioritized?strategy=PRIORITY|DEADLINE|EFFORT
-     */
     @GetMapping("/prioritized")
     public ResponseEntity<List<Task>> getPrioritizedTasks(
             @RequestParam(defaultValue = "PRIORITY") String strategy) {
@@ -62,10 +46,6 @@ public class TaskController {
         return ResponseEntity.ok(tasks);
     }
 
-    /**
-     * Get task by ID
-     * GET /api/tasks/{id}
-     */
     @GetMapping("/{id}")
     public ResponseEntity<Task> getTaskById(@PathVariable Long id) {
         return taskService.getTaskById(id)
@@ -73,10 +53,6 @@ public class TaskController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    /**
-     * Update task
-     * PUT /api/tasks/{id}
-     */
     @PutMapping("/{id}")
     public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task task) {
         try {
@@ -87,21 +63,12 @@ public class TaskController {
         }
     }
 
-    /**
-     * Delete task
-     * DELETE /api/tasks/{id}
-     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
         taskService.deleteTask(id);
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Decorate a task with additional features using Decorator Pattern
-     * POST /api/tasks/{id}/decorate
-     * Body: { "decorators": ["URGENT", "CODE_REVIEW", "TESTING", "DOCUMENTATION"] }
-     */
     @PostMapping("/{id}/decorate")
     public ResponseEntity<Map<String, Object>> decorateTask(
             @PathVariable Long id,
@@ -122,19 +89,11 @@ public class TaskController {
         }
     }
 
-    /**
-     * Get notifications (Observer Pattern)
-     * GET /api/notifications
-     */
     @GetMapping("/notifications")
     public ResponseEntity<List<String>> getNotifications() {
         return ResponseEntity.ok(taskService.getNotifications());
     }
 
-    /**
-     * Get configuration (Singleton Pattern)
-     * GET /api/config/{key}
-     */
     @GetMapping("/config/{key}")
     public ResponseEntity<Map<String, String>> getConfiguration(@PathVariable String key) {
         String value = taskService.getConfiguration(key);
@@ -144,10 +103,6 @@ public class TaskController {
         return ResponseEntity.ok(response);
     }
 
-    /**
-     * Health check endpoint
-     * GET /api/tasks/health
-     */
     @GetMapping("/health")
     public ResponseEntity<Map<String, String>> healthCheck() {
         Map<String, String> response = new HashMap<>();
