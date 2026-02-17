@@ -67,7 +67,7 @@ Middleware functions wrap handlers to add cross-cutting concerns:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Go 1.16 or higher
+- Go 1.20 or higher
 
 ### Installation
 

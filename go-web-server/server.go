@@ -1,10 +1,12 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -23,9 +25,10 @@ type MiddlewareFunc func(HandlerFunc) HandlerFunc
 
 // Context provides request and response handling
 type Context struct {
-	Request  *http.Request
-	Response http.ResponseWriter
-	Params   map[string]string
+	Request    *http.Request
+	Response   http.ResponseWriter
+	Params     map[string]string
+	statusCode int
 }
 
 // NewRouter creates a new Router instance
@@ -72,9 +75,10 @@ func (r *Router) addRoute(method, path string, handler HandlerFunc) {
 // ServeHTTP implements the http.Handler interface
 func (r *Router) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 	ctx := &Context{
-		Request:  req,
-		Response: w,
-		Params:   make(map[string]string),
+		Request:    req,
+		Response:   w,
+		Params:     make(map[string]string),
+		statusCode: http.StatusOK,
 	}
 
 	// Find the matching route
@@ -127,7 +131,12 @@ func matchPath(pattern, path string) map[string]string {
 	params := make(map[string]string)
 	for i, part := range patternParts {
 		if strings.HasPrefix(part, ":") {
-			params[part[1:]] = pathParts[i]
+			// URL-decode the parameter value
+			decoded, err := url.PathUnescape(pathParts[i])
+			if err != nil {
+				decoded = pathParts[i]
+			}
+			params[part[1:]] = decoded
 		} else if part != pathParts[i] {
 			return nil
 		}
@@ -138,34 +147,40 @@ func matchPath(pattern, path string) map[string]string {
 
 // Status sets the HTTP status code
 func (c *Context) Status(code int) *Context {
-	c.Response.WriteHeader(code)
+	c.statusCode = code
 	return c
+}
+
+// writeStatus writes the status code if not already written
+func (c *Context) writeStatus() {
+	if c.statusCode != 0 {
+		c.Response.WriteHeader(c.statusCode)
+		c.statusCode = 0
+	}
 }
 
 // JSON sends a JSON response
 func (c *Context) JSON(data map[string]string) {
 	c.Response.Header().Set("Content-Type", "application/json")
-	fmt.Fprintf(c.Response, "{")
-	first := true
-	for key, value := range data {
-		if !first {
-			fmt.Fprintf(c.Response, ",")
-		}
-		fmt.Fprintf(c.Response, "\"%s\":\"%s\"", key, value)
-		first = false
+	c.writeStatus()
+	
+	// Use encoding/json to properly escape and serialize
+	if err := json.NewEncoder(c.Response).Encode(data); err != nil {
+		log.Printf("Error encoding JSON: %v", err)
 	}
-	fmt.Fprintf(c.Response, "}")
 }
 
 // Text sends a plain text response
 func (c *Context) Text(text string) {
 	c.Response.Header().Set("Content-Type", "text/plain")
+	c.writeStatus()
 	fmt.Fprint(c.Response, text)
 }
 
 // HTML sends an HTML response
 func (c *Context) HTML(html string) {
 	c.Response.Header().Set("Content-Type", "text/html")
+	c.writeStatus()
 	fmt.Fprint(c.Response, html)
 }
 
